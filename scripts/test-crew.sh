@@ -21,6 +21,9 @@ grep -q '^Kind: EXISTING' ai-workspace/PROJECT.md || fail "project kind missing"
 node scripts/check-workspace.mjs >/dev/null || fail "workspace check"
 if bash "$ROOT/scripts/adopt.sh" "$p" >/dev/null 2>&1; then fail "second install was not refused"; fi
 
+git -c core.autocrlf=true worktree add -q --detach "$tmp/crlf" HEAD
+if grep -q $'\r' "$tmp/crlf/scripts/dispatch.sh"; then fail "scripts get Windows line ends"; fi
+
 # hooks
 echo '{}' | node .claude/hooks/crew.mjs start | grep -q 'SAME turn' || fail "start hook says nothing"
 guard '{"tool_input":{"file_path":"app.js"}}' "$p" | grep -q '"deny"' || fail "orchestrator may write product code"
