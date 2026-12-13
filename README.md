@@ -22,7 +22,7 @@
 ثم نزّل القالب أو مشروعك وافتحه في Claude Code:
 ```bash
 gh auth login
-gh repo clone nawat-crew       # القالب، لبدء مشروع جديد
+gh repo clone MOHAM-ALT/nawat-crew   # القالب، لبدء مشروع جديد
 gh repo clone my-new-project   # أو مشروع بدأته من قبل
 ```
 في مشروع بدأ من قبل اكتب «كمّل». يقرأ المنسق الوضع ويكمل من آخر نقطة مرفوعة.
