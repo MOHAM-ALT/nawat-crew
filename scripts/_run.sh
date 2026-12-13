@@ -4,7 +4,7 @@ run_agent() { # <folder> <run name> <agent> <prompt file> <claude session flags.
   local out="$RUNS/$name.json" err="$RUNS/$name.err"
   local code=0 # "|| code=$?" keeps set -e from ending the caller before the summary and the resume hint
   ( cd "$folder" && claude -p --agent "$agent" -n "$name" --permission-mode acceptEdits --max-budget-usd "$MAX_USD" \
-      --output-format json "$@" --allowedTools "${ALLOWED_TOOLS[@]}" < "$prompt" > "$out" 2> "$err" ) || code=$?
+      --output-format json "${MCP_FLAGS[@]}" "$@" --allowedTools "${ALLOWED_TOOLS[@]}" < "$prompt" > "$out" 2> "$err" ) || code=$?
   node -e '
     const fs = require("fs"); let r;
     try { r = JSON.parse(fs.readFileSync(process.argv[1], "utf8")); }

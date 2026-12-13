@@ -13,3 +13,7 @@ ALLOWED_TOOLS=(
   "Bash(head:*)" "Bash(tail:*)" "Bash(wc:*)" "Bash(grep:*)"
   "Bash(bash scripts/merge-pr.sh:*)" "Bash(bash scripts/wait-ci.sh:*)"
 )
+
+# Agents do not get the connected services (mail, calendar, drive, browser …) of the person who runs them: safer and much cheaper.
+# A project that needs one: list it in a JSON file and use MCP_FLAGS=(--strict-mcp-config --mcp-config that-file.json)
+MCP_FLAGS=(--strict-mcp-config)
