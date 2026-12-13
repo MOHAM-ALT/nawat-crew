@@ -3,7 +3,8 @@ run_agent() { # <folder> <run name> <agent> <prompt file> <claude session flags.
   local folder=$1 name=$2 agent=$3 prompt=$4; shift 4
   local out="$RUNS/$name.json" err="$RUNS/$name.err"
   local code=0 # "|| code=$?" keeps set -e from ending the caller before the summary and the resume hint
-  rm -f "$out"; sed -i.bak "/^ended=/d" "$RUNS/$name.session" && rm -f "$RUNS/$name.session.bak"
+  rm -f "$out"; sed -i.bak "/^ended=/d;/^pid=/d" "$RUNS/$name.session" && rm -f "$RUNS/$name.session.bak"
+  echo "pid=$$" >> "$RUNS/$name.session"
   ( cd "$folder" && NAWAT_AGENT="$agent" "$CLAUDE" -p --agent "$agent" -n "$name" --permission-mode acceptEdits --max-budget-usd "$MAX_USD" \
       --output-format json "${MCP_FLAGS[@]}" "$@" --allowedTools "${ALLOWED_TOOLS[@]}" < "$prompt" > "$out" 2> "$err" ) || code=$?
   echo "ended=$(date +%s)" >> "$RUNS/$name.session"

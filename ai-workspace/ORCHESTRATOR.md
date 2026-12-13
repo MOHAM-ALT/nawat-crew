@@ -45,7 +45,8 @@ bash scripts/dispatch.sh claude-qa qa-PR7 review.md --base <head sha> --detach
   prints cost and result when it ends. **Run it as a background task**, so that its end wakes you.
 - The agent must find its card: commit the new card on a local branch and pass that branch as `--base`; the card then travels in the
   agent's PR.
-- Use the **Bash tool**, not PowerShell, with `run_in_background: true`.
+- Use the **Bash tool**, not PowerShell, with `run_in_background: true`. **One Bash call per agent, all in one message:** two dispatches
+  in one command run one after the other. The agents stop when this chat is closed: then `scripts/resume.sh`.
 - No `claude` program on this computer, or no git: use the **Agent tool** with the same agent name, in the background, and the same brief.
   It is a separate agent too. Do not fall back to doing the work yourself.
 - No GitHub repository yet: agents work from the local state, and the reviewer merges the branch locally instead of a PR. Offer the Owner

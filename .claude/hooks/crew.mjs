@@ -45,7 +45,7 @@ if (mode === 'start') {
       template
         ? 'State: kickoff not done. As soon as the Owner says what he wants, start the kickoff agents in the SAME turn (KICKOFF.md step 1), then ask your questions. Do not answer with questions only.'
         : 'State: project running. Whatever the Owner reports or asks for: find it in ORCHESTRATOR.md "Events" and start that agent in the SAME turn.',
-      'Start agents with the Bash tool (not PowerShell), run_in_background: true: bash scripts/dispatch.sh <agent> <run-name> <brief> ... It reports itself when the claude program or git is missing; then use the Agent tool with the same agent name instead.',
+      'Start agents with the Bash tool (not PowerShell), run_in_background: true, one call per agent: bash scripts/dispatch.sh <agent> <run-name> <brief> ... It reports itself when the claude program or git is missing; then use the Agent tool with the same agent name instead.',
       'Show the Owner a small table of who is working on what every time you start agents (bash scripts/crew.sh prints it).',
       runs.length ? `Earlier runs on this computer: ${runs.length}. See bash scripts/crew.sh.` : '',
     ].filter(Boolean).join('\n'),

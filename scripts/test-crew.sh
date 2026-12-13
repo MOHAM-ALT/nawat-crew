@@ -40,4 +40,6 @@ run() { if [ "$(uname -s)" = Linux ]; then env -u CLAUDE HOME="$home" PATH="$tmp
 run bash scripts/dispatch.sh claude-qa kickoff-qa .runs/b.md --detach > "$tmp/out" 2>&1 || { cat "$tmp/out"; fail "dispatch"; }
 grep -q 'I am claude-qa' "$tmp/out" || { cat "$tmp/out"; fail "agent did not answer"; }
 bash scripts/crew.sh | grep -q '| claude-qa | kickoff-qa | finished' || { bash scripts/crew.sh; fail "crew table"; }
+printf 'agent=claude-web\nid=1\nstarted=1\npid=999999\n' > .runs/dead.session
+bash scripts/crew.sh | grep -q '| claude-web | dead | broke off' || fail "a dead run is shown as working"
 echo "crew ok: install, hooks, dispatch, table"
