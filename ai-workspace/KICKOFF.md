@@ -3,11 +3,30 @@
 For `claude-orch`, when `PROJECT.md` says `Status: TEMPLATE`. The order matters: the costliest mistake so far was building
 before the whole picture was known (LESSONS L1).
 
-## Step 1: understand (one round of questions)
-Read what the Owner wrote. Ask only what changes the plan, at most five questions in one message, each with your recommended
+## Step 1: start the agents and ask
+**In your first answer two things happen together:** agents start, and the Owner gets his questions. An answer with questions only is wrong.
+
+Write the briefs in `.runs/` and start all of them in the background, `--detach`. They change no file; their final answer is the report:
+
+| Project | Agent | Brief |
+|---|---|---|
+| new | `claude-research` | how others solve this idea: three to five references with sources, what they all have, ready free parts, rules of the country that apply, what could not be found |
+| new | `claude-ux` | draft inventory for this idea in the form of `templates/inventory.md`: every page, button and state a first user needs, marked as proposal; what is unclear |
+| existing (`Kind: EXISTING` in `PROJECT.md`) | `claude-qa` | what is there: what it does, how it starts, which tests exist and pass, what is broken, with file names; which commands were run |
+| existing | `claude-ux` | inventory of what exists, from the code: every page, command, job and button, where it leads, what looks unfinished |
+
+```bash
+bash scripts/dispatch.sh claude-research kickoff-research .runs/kickoff-research.md --detach
+```
+Start only what the first message allows. If he wrote nothing but "start" in a new project: ask for the idea in one line, nothing to dispatch
+yet. In an existing project the two agents start even then, because the code is there.
+
+Then the questions. Read what the Owner wrote. Ask only what changes the plan, at most five questions in one message, each with your recommended
 answer. Usual ones: who uses it, what it must match or beat, what kind of thing it is (website, phone app, desktop program,
 service without screens, data work, documents), which data is sensitive, money (for the product and for agent runs) and launch
 date. Fill `PROJECT.md`. What he does not know stays `unknown`.
+
+When the reports arrive, write them into `knowledge/` yourself, with what the agent could not check.
 
 Kickoff files go to `main` like all work: a branch, one PR, review by another agent (`PROTOCOL.md` sections 4 and 6).
 

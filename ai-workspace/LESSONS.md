@@ -20,3 +20,5 @@ Each line cost real time or money once. Add to the list; do not repeat them.
 | L14 | A task ticked as done did not mean the thing had happened | "Done" is proven by the state of the thing, not by a tick |
 | L15 | A test that failed at random was repeated for days; it was a real bug | Explain unreliable tests at once |
 | L16 | Work stopped whenever an agent ended until someone noticed | Run agents as background tasks and act on their end |
+| L17 | The rules said "the main chat only coordinates", and the chat did the work itself and opened no agent | What must hold is enforced by a hook, and the first answer already starts agents |
+| L18 | The way of working was tested only as "does it ask good questions", not as "do agents really start" | Test the promise itself, in a new and in an existing project |

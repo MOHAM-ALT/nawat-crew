@@ -3,7 +3,7 @@
 #   bash scripts/resume.sh <run-name> <note-file>
 set -euo pipefail
 caller=$(pwd); cd "$(dirname "$0")/.."; ROOT=$(pwd); RUNS="$ROOT/.runs"
-source scripts/config.sh; source scripts/_run.sh
+source scripts/config.sh; source scripts/_run.sh; source scripts/find-claude.sh
 [ $# -eq 2 ] || { sed -n '2,3p' scripts/resume.sh; exit 2; }
 name=$1 note=$2
 case $note in /*|[A-Za-z]:*) ;; *) note="$caller/$note";; esac # relative to where it was called from

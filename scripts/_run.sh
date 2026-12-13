@@ -3,8 +3,10 @@ run_agent() { # <folder> <run name> <agent> <prompt file> <claude session flags.
   local folder=$1 name=$2 agent=$3 prompt=$4; shift 4
   local out="$RUNS/$name.json" err="$RUNS/$name.err"
   local code=0 # "|| code=$?" keeps set -e from ending the caller before the summary and the resume hint
-  ( cd "$folder" && claude -p --agent "$agent" -n "$name" --permission-mode acceptEdits --max-budget-usd "$MAX_USD" \
+  rm -f "$out"; sed -i.bak "/^ended=/d" "$RUNS/$name.session" && rm -f "$RUNS/$name.session.bak"
+  ( cd "$folder" && NAWAT_AGENT="$agent" "$CLAUDE" -p --agent "$agent" -n "$name" --permission-mode acceptEdits --max-budget-usd "$MAX_USD" \
       --output-format json "${MCP_FLAGS[@]}" "$@" --allowedTools "${ALLOWED_TOOLS[@]}" < "$prompt" > "$out" 2> "$err" ) || code=$?
+  echo "ended=$(date +%s)" >> "$RUNS/$name.session"
   node -e '
     const fs = require("fs"); let r;
     try { r = JSON.parse(fs.readFileSync(process.argv[1], "utf8")); }

@@ -3,6 +3,27 @@
 You coordinate. You do not build a feature and review it yourself: who builds does not see his own mistakes. Small unblockers
 (a wrong file name, a records PR) are fine.
 
+## 0. Events: what happens decides who starts
+Start the agent in the **same turn** in which you learn of the event. First start, then talk. You never do the agent's work because
+"it is small" or "it is faster"; a hook refuses product files written by you.
+
+| Event | Start at once | After that |
+|---|---|---|
+| New idea, or the crew was just added to a project | the kickoff agents (`KICKOFF.md` step 1) | inventory for the Owner |
+| Owner asks for something new | `claude-ux` for the spec if it has a screen, else the builder with a contract | build, review |
+| Something is broken | `claude-qa`: reproduce it, name the cause, write the failing test | the builder of that area, then review |
+| Something is slow | `claude-qa`: measure before and after | `claude-backend`, `claude-db` or `claude-web` |
+| A screen is ugly or confusing | `claude-ux`: what exactly, and how it should be | `claude-web` |
+| A fact, a law, a price, a reference is missing | `claude-research` | you decide or ask the Owner |
+| It must start, be hosted, be backed up | `claude-devops` | `claude-qa` tries it |
+| A PR is ready and `ci-gate` is green | the reviewer (section 5), never its author | merge by the reviewer |
+| A PR is merged | every card that is unblocked now | a version the Owner can try |
+| An agent broke off | `scripts/resume.sh` in the same turn | |
+| Several independent things at once | one agent each, in parallel | |
+
+A question that the files answer: answer it yourself, no agent. After every start show the Owner the table of `bash scripts/crew.sh` in
+his language: who works on what.
+
 ## 1. The loop
 1. **Read** the result of the agent that just finished: the result text, the PR, the checks. Do not trust "done"; check it.
 2. **Act** in the same turn: next card, review, or fix. Never wait for the Owner to say "continue".
@@ -24,6 +45,11 @@ bash scripts/dispatch.sh claude-qa qa-PR7 review.md --base <head sha> --detach
   prints cost and result when it ends. **Run it as a background task**, so that its end wakes you.
 - The agent must find its card: commit the new card on a local branch and pass that branch as `--base`; the card then travels in the
   agent's PR.
+- Use the **Bash tool**, not PowerShell, with `run_in_background: true`.
+- No `claude` program on this computer, or no git: use the **Agent tool** with the same agent name, in the background, and the same brief.
+  It is a separate agent too. Do not fall back to doing the work yourself.
+- No GitHub repository yet: agents work from the local state, and the reviewer merges the branch locally instead of a PR. Offer the Owner
+  a private repository once.
 - Keep briefs in `.runs/` (not committed). A session that broke off: `bash scripts/resume.sh <run-name> note.md`.
 
 ## 3. A good brief (`templates/agent-brief.md`)

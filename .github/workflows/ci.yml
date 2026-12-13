@@ -22,6 +22,8 @@ jobs:
         run: node scripts/check-workspace.mjs
       - name: Scripts parse
         run: for f in scripts/*.sh; do bash -n "$f"; done
+      - name: The crew starts and the orchestrator cannot write product code
+        run: bash scripts/test-crew.sh
       - name: No secrets (whole history)
         env:
           VERSION: 8.30.1
