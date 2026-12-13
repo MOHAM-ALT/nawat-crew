@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Start one agent on one card in a fresh session, its own folder and branch. Run it as a background task.
+#   bash scripts/dispatch.sh <agent> <run-name> <brief-file> [--base <ref>] [--branch <name> | --detach]
+# Build:   dispatch.sh claude-backend backend-T-0012-orders brief.md --branch task/T-0012-orders
+# Review:  dispatch.sh claude-qa qa-PR7 brief.md --base <head sha> --detach
+set -euo pipefail
+cd "$(dirname "$0")/.."; ROOT=$(pwd); RUNS="$ROOT/.runs"; mkdir -p "$RUNS" "$ROOT/.worktrees"
+source scripts/config.sh; source scripts/_run.sh
+usage() { sed -n '2,6p' "$0"; exit 2; }
+[ $# -ge 3 ] || usage
+agent=$1 name=$2 brief=$3; shift 3
+base=origin/main branch="" detach=0
+while [ $# -gt 0 ]; do case $1 in
+  --base) base=$2; shift 2;; --branch) branch=$2; shift 2;; --detach) detach=1; shift;; *) usage;; esac; done
+[[ $name =~ ^[A-Za-z0-9._-]+$ ]] || { echo "run name: letters, digits, dot, dash only"; exit 2; }
+[ -f ".claude/agents/$agent.md" ] || { echo "unknown agent $agent"; exit 2; }
+[ -f "$brief" ] || { echo "brief not found: $brief"; exit 2; }
+[ "$detach" = 1 ] || [ -n "$branch" ] || { echo "give --branch <name> or --detach"; exit 2; }
+folder="$ROOT/.worktrees/$name"
+[ ! -e "$folder" ] || { echo "$folder exists: use resume.sh or another run name"; exit 2; }
+git fetch -q origin
+if [ "$detach" = 1 ]; then git worktree add -q --detach "$folder" "$base"; else git worktree add -q -b "$branch" "$folder" "$base"; fi
+id=$(node -p 'crypto.randomUUID()')
+printf 'agent=%s\nid=%s\n' "$agent" "$id" > "$RUNS/$name.session"
+{
+  echo "You are $agent in a FRESH session, dispatched by claude-orch. Your folder is a clean worktree: work only here."
+  echo "Short session start: ai-workspace/START_HERE.md, PROJECT.md, CONSTRAINTS.md, PROTOCOL.md, your notebook, your card."
+  echo "Do not edit BOARD.md or STATUS.md. Wait for CI only with: bash scripts/wait-ci.sh <PR number>."
+  echo
+  cat "$brief"
+} > "$RUNS/$name.prompt.md"
+run_agent "$folder" "$name" "$agent" "$RUNS/$name.prompt.md" --session-id "$id"

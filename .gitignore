@@ -1,0 +1,17 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# agent runs and worktrees (scripts/dispatch.sh)
+.runs/
+.worktrees/
+# common build output
+node_modules/
+dist/
+build/
+target/
+__pycache__/
+.venv/
+.DS_Store
