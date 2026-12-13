@@ -30,7 +30,8 @@ Waiting for CI is always bounded (a time limit, only the `ci-gate` check). Never
 ## 6. Review: one reviewer, one round
 Reviewer: `claude-qa`, or `claude-security` for login, permissions, isolation, personal data, money. Never the author.
 **Blocking** only: someone sees or changes data that is not theirs, a way in without the right, wrong money, lost data, broken
-build or tests. Everything else becomes one line in the hardening card and the PR merges. Small fixes need no second review.
+build or tests. Everything else becomes one line in the review file and the PR merges; `claude-orch` collects these
+lines in the hardening card T-0001. Small fixes need no second review.
 The reviewer merges, moves the card to `done/`, and says what was **not** checked.
 
 ## 7. Areas

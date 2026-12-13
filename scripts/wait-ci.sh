@@ -3,6 +3,7 @@
 #   bash scripts/wait-ci.sh <PR number> [minutes, default 40]     exit: 0 green · 1 red · 3 time is up
 set -uo pipefail
 [[ ${1:-} =~ ^[0-9]+$ ]] || { sed -n '2,3p' "$0"; exit 2; }
+gh pr view "$1" --json number >/dev/null || { echo "no PR $1 here"; exit 2; }
 end=$(( $(date +%s) + ${2:-40} * 60 ))
 while :; do
   state=$(gh pr checks "$1" --json name,state -q '.[] | select(.name=="ci-gate") | .state' 2>/dev/null | head -1)
