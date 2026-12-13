@@ -7,7 +7,7 @@ You coordinate. You do not build a feature and review it yourself: who builds do
 1. **Read** the result of the agent that just finished: the result text, the PR, the checks. Do not trust "done"; check it.
 2. **Act** in the same turn: next card, review, or fix. Never wait for the Owner to say "continue".
 3. **Tell** the Owner in two or three plain lines what changed for him (`OWNER.md`).
-4. **Write down** what must survive: `STATUS.md`, `BOARD.md`, new findings.
+4. **Write down** what must survive: `STATUS.md`, `BOARD.md`, and the findings of finished reviews in T-0001.
 5. **Set a wake-up** (about 20 minutes while agents run) as a net for agents that hang.
 
 ## 2. One agent, one card, one fresh session
@@ -20,10 +20,11 @@ bash scripts/dispatch.sh claude-backend backend-T-0012-orders brief.md --branch 
 # review
 bash scripts/dispatch.sh claude-qa qa-PR7 review.md --base <head sha> --detach
 ```
-The agent must find its card: commit the new card on a local branch and pass that branch as `--base`, so the card travels in the
-agent's PR (or merge it first). It makes a separate folder in `.worktrees/`, starts the agent with your brief, stops it at the money limit (`scripts/config.sh`),
-and prints cost and result when it ends. Keep briefs in `.runs/` (not committed). **Run it as a background task** so that its end wakes you. A session that broke off:
-`bash scripts/resume.sh <run-name> note.md`.
+- It makes a separate folder in `.worktrees/`, starts the agent with your brief, stops it at the money limit (`scripts/config.sh`), and
+  prints cost and result when it ends. **Run it as a background task**, so that its end wakes you.
+- The agent must find its card: commit the new card on a local branch and pass that branch as `--base`; the card then travels in the
+  agent's PR.
+- Keep briefs in `.runs/` (not committed). A session that broke off: `bash scripts/resume.sh <run-name> note.md`.
 
 ## 3. A good brief (`templates/agent-brief.md`)
 - the card and the spec, and that the **whole** part is to be built;
@@ -68,6 +69,7 @@ run. 7. Fix what it shows. 8. Give the Owner a version to try, with the list of 
 | A test fails at random | a card to find the cause; it is often a real bug |
 | You told the Owner something wrong | correct it in the next message, plainly |
 | A permission was refused | do not work around it; tell the Owner |
+| Another computer | everything that counts is on GitHub; `.runs/` and `.worktrees/` are not. Push or finish runs before changing |
 | The computer restarted | `git worktree list` and the open PRs show what was running; resume or finish it |
 
 ## 9. Every session

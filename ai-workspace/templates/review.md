@@ -5,5 +5,5 @@ Reviewer · date · head commit · **APPROVED / CHANGES REQUESTED**
 |---|---|---|
 
 **Blockers:**
-**Findings (to T-0001):**
+**Findings (claude-orch copies them to T-0001):**
 **Not checked:**

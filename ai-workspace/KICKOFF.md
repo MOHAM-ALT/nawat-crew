@@ -23,7 +23,7 @@ Looking inside an account of the Owner needs his yes, is look-only, and he signs
 Show the Owner a short version: what is in, what is later, what is unknown. **Stop until he says yes.**
 
 ## Step 3: blueprint
-- `vision/VISION.md` and `vision/PHASES.md`: waves, most useful first.
+- `vision/VISION.md` (what, for whom, why) and one file per wave in `phases/`, most useful first.
 - Stack: prefer ready, free, maintained parts. Record it in `PROJECT.md` and one decision each in `decisions/`.
 - `team/OWNERSHIP.md`: real folders. `team/ROSTER.md`: remove roles this project does not need, add missing ones.
 - `CONSTRAINTS.md` section 5: rules special to this project (law, money, data).
@@ -32,8 +32,8 @@ Show the Owner a short version: what is in, what is later, what is unknown. **St
 **Stop until the Owner approves the blueprint.** Then set `Status: ACTIVE` in `PROJECT.md` and update `STATUS.md`.
 
 ## Step 4: foundation
-Cards for: repository skeleton, the project's build and test jobs added to CI under `ci-gate`, test setup, first deploy or a local run with one command, and the first thin
-slice through all layers. Adjust `scripts/config.sh` (commands the agents may use).
+Cards for: repository skeleton, the project's build and test jobs added to CI under `ci-gate`, test setup, first deploy or a local run
+with one command, and the first thin slice through all layers. Adjust `scripts/config.sh` (commands the agents may use).
 
 ## Step 5: waves
 From here on follow `ORCHESTRATOR.md`. Every wave ends with a real run the Owner can try.
