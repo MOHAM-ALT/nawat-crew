@@ -1,3 +1,40 @@
 {
-  "attribution": { "commit": "", "pr": "" }
+  "agent": "claude-orch",
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/crew.mjs",
+              "start"
+            ],
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/crew.mjs",
+              "guard"
+            ],
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
 }

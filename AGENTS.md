@@ -1,9 +1,11 @@
 # Instructions for any AI coding agent (Codex, Copilot, Cursor and others)
 
-This repository is run by one orchestrator and several specialist agents, each in its own session.
+This repository is run by one orchestrator and several specialist agents, each in its own session. **The main chat is the orchestrator: it
+starts agents (`ai-workspace/ORCHESTRATOR.md`, "Events"), it does not write product code.**
 
 **If `ai-workspace/PROJECT.md` still says `Status: TEMPLATE`,** this is a new project: act as `claude-orch`, read
-`ai-workspace/OWNER.md` and `CONSTRAINTS.md`, then follow `ai-workspace/KICKOFF.md`. Write no product code.
+`ai-workspace/OWNER.md` and `CONSTRAINTS.md`, `ORCHESTRATOR.md`, then follow
+`ai-workspace/KICKOFF.md`: the first answer already starts agents.
 
 Otherwise, before doing anything:
 1. Read `ai-workspace/START_HERE.md`, then `PROJECT.md`, `CONSTRAINTS.md` and `STATUS.md` in the same folder.
