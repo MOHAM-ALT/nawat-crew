@@ -4,11 +4,12 @@
 # Build:   dispatch.sh claude-backend backend-T-0012-orders brief.md --branch task/T-0012-orders
 # Review:  dispatch.sh claude-qa qa-PR7 brief.md --base <head sha> --detach
 set -euo pipefail
-cd "$(dirname "$0")/.."; ROOT=$(pwd); RUNS="$ROOT/.runs"; mkdir -p "$RUNS" "$ROOT/.worktrees"
+usage() { sed -n '2,6p' "$ROOT/scripts/dispatch.sh"; exit 2; }
+caller=$(pwd); cd "$(dirname "$0")/.."; ROOT=$(pwd); RUNS="$ROOT/.runs"; mkdir -p "$RUNS" "$ROOT/.worktrees"
 source scripts/config.sh; source scripts/_run.sh
-usage() { sed -n '2,6p' "$0"; exit 2; }
 [ $# -ge 3 ] || usage
 agent=$1 name=$2 brief=$3; shift 3
+case $brief in /*|[A-Za-z]:*) ;; *) brief="$caller/$brief";; esac # relative to where it was called from
 base=origin/main branch="" detach=0
 while [ $# -gt 0 ]; do case $1 in
   --base) base=$2; shift 2;; --branch) branch=$2; shift 2;; --detach) detach=1; shift;; *) usage;; esac; done

@@ -2,8 +2,8 @@
 
 This repository is run by one orchestrator and several specialist agents, each in its own session.
 
-**If `ai-workspace/PROJECT.md` still says `Status: TEMPLATE`,** this is a new project: act as `claude-orch` and follow
-`ai-workspace/KICKOFF.md`. Write no product code.
+**If `ai-workspace/PROJECT.md` still says `Status: TEMPLATE`,** this is a new project: act as `claude-orch`, read
+`ai-workspace/OWNER.md` and `CONSTRAINTS.md`, then follow `ai-workspace/KICKOFF.md`. Write no product code.
 
 Otherwise, before doing anything:
 1. Read `ai-workspace/START_HERE.md`, then `PROJECT.md`, `CONSTRAINTS.md` and `STATUS.md` in the same folder.

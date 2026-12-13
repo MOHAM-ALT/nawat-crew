@@ -3,8 +3,8 @@
 Source marks: SEEN (opened it) · FILES (from documents) · UNKNOWN. Looking only: nothing is saved, sent, approved or deleted.
 No personal data in this file.
 
-## 1. Every page
-| # | Address or place in the menu | Purpose | Who sees it | Source | Wave / later / no |
+## 1. Every page (or, without screens: every command, job, report or document)
+| # | Address, place in the menu, or name | Purpose | Who sees it | Source | Wave / later / no |
 |---|---|---|---|---|---|
 
 ## 2. Page by page
