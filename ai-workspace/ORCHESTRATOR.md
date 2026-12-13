@@ -20,7 +20,8 @@ bash scripts/dispatch.sh claude-backend backend-T-0012-orders brief.md --branch 
 # review
 bash scripts/dispatch.sh claude-qa qa-PR7 review.md --base <head sha> --detach
 ```
-It makes a separate folder in `.worktrees/`, starts the agent with your brief, stops it at the money limit (`scripts/config.sh`),
+The agent must find its card: commit the new card on a local branch and pass that branch as `--base`, so the card travels in the
+agent's PR (or merge it first). It makes a separate folder in `.worktrees/`, starts the agent with your brief, stops it at the money limit (`scripts/config.sh`),
 and prints cost and result when it ends. Keep briefs in `.runs/` (not committed). **Run it as a background task** so that its end wakes you. A session that broke off:
 `bash scripts/resume.sh <run-name> note.md`.
 
@@ -71,4 +72,4 @@ run. 7. Fix what it shows. 8. Give the Owner a version to try, with the list of 
 
 ## 9. Every session
 Start: `STATUS.md`, `BOARD.md`, your notebook, open PRs. End: the same files true again, and a daily report with HANDOFF.
-A lesson that helps every project goes into `LESSONS.md` here and, with the Owner's yes, into the template repository.
+A lesson that helps every project goes into `LESSONS.md` here and, with the Owner's yes, into the template repository (git remote `template`, set by `scripts/new-project.sh`).
