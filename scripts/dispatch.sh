@@ -21,12 +21,14 @@ folder="$ROOT/.worktrees/$name"
 [ ! -e "$folder" ] || { echo "$folder exists: use resume.sh or another run name"; exit 2; }
 git rev-parse -q --verify HEAD >/dev/null || { echo "no commit yet: git init, git add -A, git commit first"; exit 2; }
 git remote get-url origin >/dev/null 2>&1 && git fetch -q origin || echo "no GitHub copy reachable: working from the local state"
+# not "git cat-file <ref>:<path>": Git Bash on Windows rewrites that when the ref has a slash
+has_crew() { [ -n "$(git ls-tree --name-only "$1" -- ".claude/agents/$agent.md" 2>/dev/null)" ]; }
 if [ -z "$base" ]; then base=HEAD; for b in origin/main origin/master; do git rev-parse -q --verify "$b" >/dev/null && { base=$b; break; }; done
   # crew files not pushed yet (right after scripts/adopt.sh): start from the local commit
-  git cat-file -e "$base:.claude/agents/$agent.md" 2>/dev/null || base=HEAD
+  has_crew "$base" || base=HEAD
 fi
 # the agent needs its own definition and the planning files in its folder
-git cat-file -e "$base:.claude/agents/$agent.md" 2>/dev/null || { echo "$base has no crew files yet: commit them, or pass --base with the branch that has them"; exit 2; }
+has_crew "$base" || { echo "$base has no crew files yet: commit them, or pass --base with the branch that has them"; exit 2; }
 if [ "$detach" = 1 ]; then git worktree add -q --detach "$folder" "$base"; else git worktree add -q -b "$branch" "$folder" "$base"; fi
 id=$(node -p 'crypto.randomUUID()')
 printf 'agent=%s\nid=%s\nstarted=%s\n' "$agent" "$id" "$(date +%s)" > "$RUNS/$name.session"
